@@ -159,3 +159,43 @@
  .btns .btn{width:min(100%,320px)}
  .contact-actions .btn{font-size:.9rem}
 }
+
+/* Portfolio motion — progressive enhancement; content remains visible without JS. */
+@view-transition { navigation: auto; }
+@keyframes portfolio-enter { from { opacity:.65; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@keyframes portfolio-grow { from { scale:0 1; } to { scale:1 1; } }
+@keyframes portfolio-rise { from { scale:1 0; } to { scale:1 1; } }
+@keyframes portfolio-stage { from { opacity:.72; translate:0 5px; } to { opacity:1; translate:0 0; } }
+::view-transition-old(root) { animation-duration:130ms; }
+::view-transition-new(root) { animation-duration:220ms; }
+@media (prefers-reduced-motion:no-preference) {
+ .motion-enter { animation:portfolio-enter .55s cubic-bezier(.2,.7,.25,1) var(--motion-delay,0ms) both; }
+ .motion-enter .microplot span { transform-origin:bottom; animation:portfolio-rise .65s cubic-bezier(.2,.75,.3,1) var(--motion-delay,0ms) both; }
+ .motion-enter .yoy-track i,.motion-enter .dashboard-mini-track i { transform-origin:left; animation:portfolio-grow .7s cubic-bezier(.2,.75,.3,1) var(--motion-delay,0ms) both; }
+ .motion-stage { animation:portfolio-stage .32s ease-out both; }
+ .motion-chart-visible .dashboard-bar-fill { transform-origin:left; animation:portfolio-grow .65s cubic-bezier(.2,.75,.3,1) both; }
+ .career-road.motion-road::before { background:#26866d; transform-origin:top; animation:portfolio-rise 1s ease-out both; }
+ .motion-number { font-variant-numeric:tabular-nums; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .home-case-carousel { perspective:1200px; }
+ .home-case-carousel .casecard { transition:transform .28s ease,box-shadow .28s ease; }
+ .home-case-carousel .casecard:hover,.home-case-carousel .casecard:focus-visible { transform:translateY(-5px) translateZ(8px) rotateX(1deg); box-shadow:0 15px 32px #17243118; }
+ .career-summary:hover { background:#e8f4ef; }
+}
+.case-carousel-controls { display:none; }
+@media (max-width:700px) {
+ .home-case-carousel { display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(88%,360px); gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; scrollbar-width:thin; scrollbar-color:#a6cfc0 transparent; }
+ .home-case-carousel .casecard { scroll-snap-align:start; min-width:0; }
+ .case-carousel-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px; }
+ .case-carousel-controls button { display:grid; place-items:center; border:1px solid var(--line); background:white; color:var(--ink); width:44px; height:44px; border-radius:50%; font:inherit; font-size:1.2rem; cursor:pointer; }
+ .case-carousel-controls button:disabled { opacity:.38; cursor:default; }
+ .case-carousel-controls button:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+ .case-carousel-controls span { font-size:.86rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+}
+@media (prefers-reduced-motion:reduce) {
+ @view-transition { navigation:none; }
+ ::view-transition-old(root),::view-transition-new(root) { animation:none; }
+ .motion-enter,.motion-stage,.motion-road::before,.dashboard-bar-fill { animation:none!important; }
+ html { scroll-behavior:auto; }
+}
