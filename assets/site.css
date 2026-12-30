@@ -407,3 +407,7 @@ html[data-theme=dark] .contact-card{background:linear-gradient(130deg,#1d3a46,#1
 html[data-theme=dark] .contact-card .secondary{background:#24444a;border-color:#4a686c}
 html[data-theme=dark] .contact-card .secondary:hover{background:#30545a}
 @media(max-width:700px){html[data-theme=dark] .hero{background:linear-gradient(156deg,#101d2a 64%,#213c51 64%)}}
+
+/* Use the same MM monogram as the favicon in both themes. */
+.brand-mark{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain}
+@media(max-width:380px){.brand-mark{width:34px;height:34px;flex-basis:34px}}
