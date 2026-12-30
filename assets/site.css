@@ -306,3 +306,104 @@ html.theme-wipe::view-transition-old(root){z-index:1}
 html.theme-wipe::view-transition-new(root){z-index:2;animation:theme-circle .55s cubic-bezier(.22,.7,.25,1) both}
 @keyframes theme-circle{from{clip-path:circle(0px at var(--wipe-x) var(--wipe-y))}to{clip-path:circle(var(--wipe-radius) at var(--wipe-x) var(--wipe-y))}}
 @media(prefers-reduced-motion:reduce){html.theme-wipe::view-transition-new(root){animation:none}}
+
+/* Refined night palette — visual hierarchy through sector and section tones.
+   Scoped to dark mode so the original light design remains unchanged. */
+html[data-theme=dark]{
+ --night-blue:#20384d;--night-blue-deep:#182c3f;--night-blue-line:#3c576e;
+ --night-petrol:#1b3b43;--night-petrol-line:#3b5f68;
+ --night-green:#1a3b32;--night-green-deep:#132c27;--night-green-line:#416858;
+ --night-violet:#302a43;--night-violet-deep:#242135;--night-violet-line:#5a5076;
+ --night-lilac:#ccb8f4;
+}
+/* Home: clearly differentiated sections, with calm tones between cards. */
+html[data-theme=dark] .hero{background:linear-gradient(120deg,#101d2a 55%,#213c51 55%)}
+html[data-theme=dark] .portfolio-impact{background:linear-gradient(108deg,#172e35,#183a32);border-color:#35594e}
+html[data-theme=dark] .portfolio-impact .impact-stat{border-color:#567a69}
+html[data-theme=dark] .cases{background:#102822}
+html[data-theme=dark] #sobre-mi{background:#152638}
+html[data-theme=dark] #sobre-mi .skill{background:var(--night-blue);border-color:var(--night-blue-line)}
+html[data-theme=dark] #sobre-mi .skill:nth-child(2){background:#213b49;border-color:#41606c}
+html[data-theme=dark] #sobre-mi .skill:nth-child(3){background:var(--night-green);border-color:var(--night-green-line)}
+html[data-theme=dark] #sobre-mi .skill:nth-child(3) .ico{background:#2b5748;color:#91e2bf}
+html[data-theme=dark] #sobre-mi .skill:nth-child(4){background:var(--night-violet);border-color:var(--night-violet-line)}
+html[data-theme=dark] #sobre-mi .skill:nth-child(4) .ico{background:#484063;color:var(--night-lilac)}
+html[data-theme=dark] #sobre-mi .skill:nth-child(4) h3{color:#e5d8ff}
+html[data-theme=dark] #sobre-mi .tools span{background:#203448;border-color:#3a526a}
+html[data-theme=dark] .experience{background:#111e2c}
+html[data-theme=dark] .experience .education{background:var(--night-blue-deep);border-color:var(--night-blue-line)}
+html[data-theme=dark] .method{background:linear-gradient(125deg,#201e32,#27243a)}
+html[data-theme=dark] .method .step{border-top-color:#625579}
+html[data-theme=dark] .method .step .stepnum{color:#d2bff8}
+
+/* Cases: greens for performance, petrol blues for industry, violet for GEO. */
+html[data-theme=dark] .casecard{
+ --case-bg:#1a3b32;--case-end:#163027;--case-border:#416858;
+ background:linear-gradient(145deg,var(--case-bg),var(--case-end));border-color:var(--case-border);
+}
+html[data-theme=dark] .casecard:is([href*="fabricacion-b2b"],[href*="fabricacion-personalizada"],[href*="seleccion-internacional"]){
+ --case-bg:#20384d;--case-end:#192d3e;--case-border:#416078;
+}
+html[data-theme=dark] .casecard:is([href*="sector-mascotas"],[href*="ecommerce-especializado"],[href*="centro-entrenamiento"]){
+ --case-bg:#1d3c43;--case-end:#163036;--case-border:#3e646d;
+}
+html[data-theme=dark] .casecard[href*="consultoria-geo"]{
+ --case-bg:#332c48;--case-end:#272339;--case-border:#5b5275;
+}
+html[data-theme=dark] .casecard:hover,html[data-theme=dark] .casecard:focus-visible{border-color:#79c6ab;box-shadow:0 15px 32px #02090f65}
+html[data-theme=dark] .casecard[href*="consultoria-geo"]:hover,html[data-theme=dark] .casecard[href*="consultoria-geo"]:focus-visible{border-color:#c3a9ed}
+html[data-theme=dark] .casecard .cardlink{border-color:var(--case-border)}
+html[data-theme=dark] .casecard .cardmeta{color:#f2bca9}
+html[data-theme=dark] .casecard[href*="consultoria-geo"] .cardmeta{color:#d7c6f7}
+html[data-theme=dark] .casecard .microplot{border-color:var(--case-border)}
+html[data-theme=dark] .casecard .microplot span:not(:last-child){background:#73989b}
+html[data-theme=dark] .casecard .microplot span:last-child{background:#80d9b8}
+html[data-theme=dark] .introband{background:linear-gradient(115deg,#182b3d,#233c50);border-color:#3c536a}
+
+/* Detail pages: alternate blue, green and slate surfaces for readable dashboards. */
+html[data-theme=dark] .case-kpis{background:#192d40;border-color:#3b556c}
+html[data-theme=dark] .yoy-strip{background:#132d28;border-color:#355a4b}
+html[data-theme=dark] .yoy-item{background:#1c3d33;border-color:#426b58}
+html[data-theme=dark] .yoy-track{background:#2c4f45}
+html[data-theme=dark] .case-context{background:#142333}
+html[data-theme=dark] .context-grid .action-card{background:var(--night-blue);border-color:var(--night-blue-line);border-top-color:#dda18d}
+html[data-theme=dark] .action-grid .action-card{background:var(--night-blue-deep);border-color:var(--night-blue-line)}
+html[data-theme=dark] .action-grid .action-card:nth-child(3n+2){background:var(--night-petrol);border-color:var(--night-petrol-line)}
+html[data-theme=dark] .action-grid .action-card:nth-child(3n+3){background:#233348;border-color:#495a71}
+html[data-theme=dark] .dashboard-section{background:#112a30;border-color:#32545a}
+html[data-theme=dark] .dashboard-mini{background:#1c3d36;border-color:#416858}
+html[data-theme=dark] .dashboard-mini[aria-pressed=true],html[data-theme=dark] .dashboard-mini:hover{background:#254b40;border-color:#75c5a6}
+html[data-theme=dark] .analytics-panel{background:#1c3448;border-color:#405e75}
+html[data-theme=dark] .dashboard-overview .dashboard-mini-track{background:#31534a}
+html[data-theme=dark] .dashboard-bar-row{background:#1c3448}
+html[data-theme=dark] .dashboard-bar-row[aria-pressed=true],html[data-theme=dark] .dashboard-bar-row:hover{background:#26463e;border-color:#548775}
+html[data-theme=dark] .dashboard-read-item{background:#25463e}
+html[data-theme=dark] .metric-switch-btn{background:#233f55;border-color:#426078}
+html[data-theme=dark] .dashboard-section .chart-detail{background:#203e49;border-color:#3e5b69}
+html[data-theme=dark] .insight-section{background:#18283a}
+html[data-theme=dark] .result-block{background:linear-gradient(135deg,#203f35,#1b332f);border-color:#426b58}
+html[data-theme=dark] .result-block h3{color:#a8e7c9}
+html[data-theme=dark] .sourcebox{background:#1a2e3f;border-color:#3e566a}
+
+/* Career: petrol timeline, green selected stage and violet expertise accent. */
+html[data-theme=dark] .timeline-visual{background:#142e36}
+html[data-theme=dark] .trajectory-chart{background:#1b3947;border-color:#426372}
+html[data-theme=dark] .trajectory-selection{background:linear-gradient(145deg,#21453a,#16332c);border-color:#4b7563}
+html[data-theme=dark] .track-rail{background:repeating-linear-gradient(to right,#45616a 0,#45616a 1px,transparent 1px,transparent 16.6667%),#2b4754}
+html[data-theme=dark] .career-detail{background:#132435}
+html[data-theme=dark] .career-summary:hover{background:#1d3b36}
+html[data-theme=dark] .competency-section{background:#201f32}
+html[data-theme=dark] .competency-explorer{background:#2c2a42;border-color:#514b69}
+html[data-theme=dark] .competency-tabs{background:#242237;border-color:#514b69}
+html[data-theme=dark] .competency-tab:hover{background:#38334f;color:var(--night-lilac)}
+html[data-theme=dark] .competency-tab[aria-selected=true]{background:#37314e;color:var(--night-lilac);border-color:#bca2ed}
+html[data-theme=dark] .competency-output{background:#1d3b34;border-color:#416858}
+html[data-theme=dark] .competency-flow::before{background:#5b5474}
+html[data-theme=dark] .competency-node{background:#cbb6f3;border-color:#38334f;box-shadow:0 0 0 1px #776b94}
+
+/* Contact: distinct green-panel CTA, matching the rest of the palette. */
+html[data-theme=dark] .contact{background:#12272d}
+html[data-theme=dark] .contact-card{background:linear-gradient(130deg,#1d3a46,#1b372f);border-color:#416763}
+html[data-theme=dark] .contact-card .secondary{background:#24444a;border-color:#4a686c}
+html[data-theme=dark] .contact-card .secondary:hover{background:#30545a}
+@media(max-width:700px){html[data-theme=dark] .hero{background:linear-gradient(156deg,#101d2a 64%,#213c51 64%)}}
