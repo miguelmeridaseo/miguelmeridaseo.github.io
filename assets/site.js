@@ -1,4 +1,27 @@
 
+/* Light/night preference, shared across every portfolio page. */
+(() => {
+ const root=document.documentElement, toggle=document.querySelector('.theme-toggle');
+ if(!toggle)return;
+ const key='portfolio-theme-v1', motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const sync=()=>{const dark=root.dataset.theme==='dark';toggle.setAttribute('aria-pressed',String(dark));toggle.title=dark?'Activar modo claro':'Activar modo oscuro';const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#101d2a':'#111d2a';};
+ const setTheme=theme=>{root.dataset.theme=theme;sync();try{localStorage.setItem(key,theme)}catch{}document.dispatchEvent(new Event('portfolio-themechange'));};
+ sync();toggle.hidden=false;
+ let running=false;
+ toggle.addEventListener('click',()=>{
+   if(running)return;
+   const next=root.dataset.theme==='dark'?'light':'dark';
+   if(motion.matches||typeof document.startViewTransition!=='function'){setTheme(next);return;}
+   const b=toggle.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+   root.style.setProperty('--wipe-x',x+'px');root.style.setProperty('--wipe-y',y+'px');
+   root.style.setProperty('--wipe-radius',Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+'px');
+   root.classList.add('theme-wipe');running=true;
+   const done=()=>{root.classList.remove('theme-wipe');running=false;};
+   try{const transition=document.startViewTransition(()=>setTheme(next));transition.ready.catch(()=>{});transition.finished.then(done,done);}catch{setTheme(next);done();}
+ });
+ addEventListener('storage',e=>{if(e.key===key&&(e.newValue==='light'||e.newValue==='dark')){root.dataset.theme=e.newValue;sync();document.dispatchEvent(new Event('portfolio-themechange'));}});
+})();
+
 const menu=document.getElementById('menubtn'), links=document.getElementById('navlinks');
 if(menu&&links){menu.onclick=()=>{let open=links.classList.toggle('open'); menu.setAttribute('aria-expanded',String(open))};links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}))}
 

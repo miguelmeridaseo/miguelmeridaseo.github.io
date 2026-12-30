@@ -199,3 +199,110 @@
  .motion-enter,.motion-stage,.motion-road::before,.dashboard-bar-fill { animation:none!important; }
  html { scroll-behavior:auto; }
 }
+
+/* Theme selector and professional dark palette */
+.theme-toggle{flex:0 0 42px;display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:11px;background:var(--white);color:var(--ink);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.theme-toggle[hidden]{display:none!important}
+.theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .theme-sun{display:none}
+.theme-toggle:hover{border-color:var(--green);color:var(--green)}
+html[data-theme=dark] .theme-toggle .theme-sun{display:block}
+html[data-theme=dark] .theme-toggle .theme-moon{display:none}
+@media(min-width:701px){.navin{gap:16px}.navlinks{margin-left:auto}}
+@media(max-width:700px){.navin{gap:8px}.menubtn{margin-left:auto}.theme-toggle{width:42px;height:42px}.brand{min-width:0;white-space:nowrap}.brand .mark{flex-shrink:0}}
+@media(max-width:380px){.brand{font-size:.86rem;gap:8px}.mark{width:34px;height:34px}.menubtn{padding-inline:10px}}
+
+html[data-theme=dark]{
+ color-scheme:dark;
+ --ink:#edf3f7;--muted:#a9bbc9;--navy:#0b1521;--navy2:#122232;--paper:#101d2a;--white:#182a3a;--line:#34495b;
+ --coral:#df9b88;--coral-dark:#efb39e;--green:#73d5b4;--lightgreen:#203f3d;
+ --dark-surface:#182a3a;--dark-soft:#142434;--dark-elevated:#1d3243;--dark-accent:#203e3b;
+ --chart-green:#73d5b4;--chart-previous:#608b82;--chart-rail:#294354;
+}
+html[data-theme=dark] .nav{background:rgba(16,29,42,.96)}
+html[data-theme=dark] .nav .mark{background:#263f53;border:1px solid #3c5264;color:#edf3f7}
+html[data-theme=dark] .navcontact,html[data-theme=dark] .primary{background:#8ad9be;color:#102e27!important;border-color:#8ad9be}
+html[data-theme=dark] .navcontact:hover,html[data-theme=dark] .primary:hover{background:#b3ead6;border-color:#b3ead6}
+html[data-theme=dark] .menubtn{background:var(--dark-elevated);color:var(--ink)}
+html[data-theme=dark] .hero{background:linear-gradient(120deg,#101d2a 55%,#1a3142 55%)}
+html[data-theme=dark] .portrait-frame,html[data-theme=dark] .career-portrait{background:#263e50;box-shadow:0 18px 50px #01081145}
+html[data-theme=dark] .portrait:after{border-color:#405a6b}
+html[data-theme=dark] .portrait-label,html[data-theme=dark] .cases,html[data-theme=dark] .experience,html[data-theme=dark] .case-kpis,
+html[data-theme=dark] .casecard,html[data-theme=dark] .skill,html[data-theme=dark] .tools span,html[data-theme=dark] .action-card,
+html[data-theme=dark] .sourcebox,html[data-theme=dark] .analytics-panel,html[data-theme=dark] .trajectory-chart,html[data-theme=dark] .competency-explorer,
+html[data-theme=dark] .yoy-item,html[data-theme=dark] .keyword-table-wrap,html[data-theme=dark] .contact-card,
+html[data-theme=dark] .case-panel,html[data-theme=dark] .workitem,html[data-theme=dark] .other,html[data-theme=dark] .skip{background:var(--dark-surface);border-color:var(--line)}
+html[data-theme=dark] .cases,html[data-theme=dark] .experience,html[data-theme=dark] .case-kpis{background:#132231}
+html[data-theme=dark] .introband,html[data-theme=dark] .portfolio-impact,html[data-theme=dark] .timeline-visual,html[data-theme=dark] .dashboard-section,html[data-theme=dark] .competency-section,html[data-theme=dark] .contact,html[data-theme=dark] .home-about{background:var(--dark-soft);border-color:var(--line)}
+html[data-theme=dark] .case-context,html[data-theme=dark] .insight-section,html[data-theme=dark] .career-detail{background:var(--paper)}
+html[data-theme=dark] .case-hero,html[data-theme=dark] .method,html[data-theme=dark] .pagefooter,html[data-theme=dark] .foot,html[data-theme=dark] .proof{background:#0b1521}
+html[data-theme=dark] .secondary,html[data-theme=dark] .contact-actions .secondary{background:var(--dark-elevated);color:var(--ink);border-color:#4b6173}
+html[data-theme=dark] .secondary:hover{background:#2a4356}
+html[data-theme=dark] .education,html[data-theme=dark] .case-tab,html[data-theme=dark] .chartbox,html[data-theme=dark] .case-copy .problem,html[data-theme=dark] .casefoot,html[data-theme=dark] .career-work .action-card{background:var(--dark-soft);border-color:var(--line)}
+html[data-theme=dark] .case-tab[aria-selected=true]{background:var(--dark-accent);border-color:var(--green)}
+html[data-theme=dark] .caseactions li,html[data-theme=dark] .career-company{color:var(--muted)}
+html[data-theme=dark] .metric-tab,html[data-theme=dark] .chart-detail,html[data-theme=dark] .analytics-panel .chart-detail{background:var(--dark-elevated);border-color:var(--line)}
+html[data-theme=dark] .metric-tab[aria-pressed=true]{background:#267b65;color:#fff;border-color:#73d5b4}
+html[data-theme=dark] .plot{border-color:var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#34495b calc(25% - 1px),#34495b 25%)}
+html[data-theme=dark] .casecard:hover,html[data-theme=dark] .casecard:focus-visible{border-color:#52776e;box-shadow:0 14px 30px #040d1760}
+html[data-theme=dark] .microplot span{background:#638b87}
+html[data-theme=dark] .microplot span:last-child{background:var(--green)}
+html[data-theme=dark] .impact-stat{border-color:#42675e}
+html[data-theme=dark] .impact-stat strong,html[data-theme=dark] .yoy-item .yoy-growth,html[data-theme=dark] .yoy-item b,html[data-theme=dark] .yoy-bar-row.current .yoy-bar-label strong,html[data-theme=dark] .keyword-table td:last-child{color:var(--green)}
+html[data-theme=dark] .timeline{border-color:var(--line)}
+html[data-theme=dark] .job:before{border-color:#132231}
+html[data-theme=dark] .career-road .career-stage::before{border-color:var(--paper);background:#60877f;box-shadow:0 0 0 1px #486c67}
+html[data-theme=dark] .career-road .career-current::before,html[data-theme=dark] .career-road .career-stage:has(details[open])::before{background:var(--green)}
+html[data-theme=dark] .career-road::before{background:#365c58}
+html[data-theme=dark] .career-expand,html[data-theme=dark] .career-road .career-work,html[data-theme=dark] .career-task{border-color:var(--line)}
+html[data-theme=dark] .career-summary:hover{background:var(--dark-accent)}
+html[data-theme=dark] .career-summary:hover .career-role,html[data-theme=dark] .career-focus,html[data-theme=dark] .career-road .career-takeaway strong{color:var(--green)}
+html[data-theme=dark] .career-road .dates,html[data-theme=dark] .career-road .career-company{color:var(--muted)}
+html[data-theme=dark] .career-present{color:var(--green);background:var(--dark-accent)}
+html[data-theme=dark] .career-toggle{background:var(--dark-surface);border-color:var(--line);color:var(--green)}
+html[data-theme=dark] .career-expand[open] .career-toggle{background:var(--green);color:#102e27;border-color:var(--green)}
+html[data-theme=dark] .track-years{color:var(--muted)}
+html[data-theme=dark] .track-rail{background:repeating-linear-gradient(to right,#384f60 0,#384f60 1px,transparent 1px,transparent 16.6667%),#273d4c}
+html[data-theme=dark] .track-bar{background:var(--green)}
+html[data-theme=dark] .timeline-track:hover{background:#1e3540}
+html[data-theme=dark] .timeline-track[aria-pressed=true]{background:var(--dark-accent);border-color:#46756a}
+html[data-theme=dark] .timeline-track[aria-pressed=true] .track-bar{box-shadow:0 0 0 2px #386f5f}
+html[data-theme=dark] .trajectory-selection,html[data-theme=dark] .result-block,html[data-theme=dark] .competency-output{background:#0e1d2b;border:1px solid var(--line)}
+html[data-theme=dark] .trajectory-selection #selected-link{color:#102e27!important}
+html[data-theme=dark] .competency-tabs{background:var(--dark-soft);border-color:var(--line)}
+html[data-theme=dark] .competency-tab:hover{background:var(--dark-accent);color:var(--green)}
+html[data-theme=dark] .competency-tab[aria-selected=true]{color:var(--green);background:var(--dark-surface);border-color:var(--green)}
+html[data-theme=dark] .competency-flow::before{background:#40645d}
+html[data-theme=dark] .competency-node{background:var(--green);border-color:var(--dark-accent);box-shadow:0 0 0 1px #42675e}
+html[data-theme=dark] .yoy-strip{background:#152c32;border-color:#36544f}
+html[data-theme=dark] .yoy-item h3,html[data-theme=dark] .yoy-strip h2,html[data-theme=dark] .yoy-item span,html[data-theme=dark] .yoy-bar-label strong{color:var(--ink)}
+html[data-theme=dark] .yoy-item small,html[data-theme=dark] .yoy-bar-label span,html[data-theme=dark] .yoy-note{color:var(--muted)}
+html[data-theme=dark] .yoy-track{background:var(--chart-rail)}
+html[data-theme=dark] .yoy-track i{background:var(--chart-previous)}
+html[data-theme=dark] .yoy-bar-row.current .yoy-track i{background:var(--chart-green)}
+html[data-theme=dark] .keyword-table th{background:var(--dark-soft);color:var(--muted)}
+html[data-theme=dark] .metric-switch-btn{background:var(--dark-elevated);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .dashboard-section .metric-switch-btn[aria-pressed=true],html[data-theme=dark] .metric-switch-btn[aria-pressed=true]{background:#297a65;color:white;border-color:#73d5b4}
+html[data-theme=dark] .dashboard-mini{background:var(--dark-surface);border-color:var(--line)}
+html[data-theme=dark] .dashboard-mini:hover,html[data-theme=dark] .dashboard-mini[aria-pressed=true],html[data-theme=dark] .dashboard-bar-row:hover,html[data-theme=dark] .dashboard-bar-row[aria-pressed=true]{background:var(--dark-accent);border-color:#528578}
+html[data-theme=dark] .dashboard-mini-name,html[data-theme=dark] .dashboard-mini-label,html[data-theme=dark] .dashboard-mini-caption,html[data-theme=dark] .dashboard-selector-label,html[data-theme=dark] .dashboard-read-item span,html[data-theme=dark] .dashboard-read-hint,html[data-theme=dark] .dashboard-metric-note{color:var(--muted)}
+html[data-theme=dark] .dashboard-mini-stat,html[data-theme=dark] .dashboard-section .analytics-heading>strong,html[data-theme=dark] .dashboard-read-item.positive strong,html[data-theme=dark] .dashboard-bar-value{color:var(--green)}
+html[data-theme=dark] .dashboard-mini-label b,html[data-theme=dark] .dashboard-read-item strong{color:var(--ink)}
+html[data-theme=dark] .dashboard-mini-track,html[data-theme=dark] .dashboard-bar-track{background:var(--chart-rail)}
+html[data-theme=dark] .dashboard-mini-track i{background:var(--chart-previous)}
+html[data-theme=dark] .dashboard-mini-track i.current{background:var(--chart-green)}
+html[data-theme=dark] .dashboard-read-item{background:var(--dark-accent)}
+html[data-theme=dark] .dashboard-bar-row{background:var(--dark-surface);color:var(--muted)}
+html[data-theme=dark] .dashboard-section .chart-detail{background:var(--dark-elevated);border-color:var(--line)}
+html[data-theme=dark] .case-carousel-controls button{background:var(--dark-surface);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .home-case-carousel{scrollbar-color:#608b82 transparent}
+@media(max-width:700px){
+ html[data-theme=dark] .navlinks{background:var(--dark-surface);box-shadow:0 10px 24px #020b1460;border-bottom:1px solid var(--line)}
+ html[data-theme=dark] .hero{background:linear-gradient(156deg,#101d2a 64%,#1a3142 64%)}
+}
+/* Circular wipe from the toggle; normal page transitions are unaffected. */
+html.theme-wipe::view-transition-old(root),html.theme-wipe::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theme-wipe::view-transition-old(root){z-index:1}
+html.theme-wipe::view-transition-new(root){z-index:2;animation:theme-circle .55s cubic-bezier(.22,.7,.25,1) both}
+@keyframes theme-circle{from{clip-path:circle(0px at var(--wipe-x) var(--wipe-y))}to{clip-path:circle(var(--wipe-radius) at var(--wipe-x) var(--wipe-y))}}
+@media(prefers-reduced-motion:reduce){html.theme-wipe::view-transition-new(root){animation:none}}
