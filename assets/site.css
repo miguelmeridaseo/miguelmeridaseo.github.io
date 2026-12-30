@@ -431,3 +431,28 @@ html[data-theme=dark] .contact-card .secondary:hover{background:#30545a}
 html[data-theme=dark] .personal-section{background:#172d36;border-color:#3a525c}
 html[data-theme=dark] .personal-feature{background:linear-gradient(145deg,#264a3e,#1a3731);border-color:#50786a;box-shadow:0 12px 30px #020e1440}
 @media(max-width:700px){.personal-grid{grid-template-columns:1fr;gap:25px}.personal-copy h2{margin-bottom:12px;max-width:none}.personal-feature{padding:24px}.personal-copy>p:not(.eyebrow){font-size:.99rem}}
+
+/* Editorial visual across the opening two sections of the case overview. */
+.case-intro-visual{padding:42px 0;background:linear-gradient(112deg,#eef3f6 62%,#dfecea 100%);border-bottom:1px solid var(--line)}
+.case-intro-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.case-intro-content{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.case-intro-visual .introband,.case-intro-visual .portfolio-impact{background:transparent;border:0;padding:0}
+.case-intro-visual .introband>.wrap,.case-intro-visual .portfolio-impact>.wrap{padding-inline:0;max-width:none;margin:0}
+.case-intro-visual .introband h1{font-size:clamp(2.4rem,4.7vw,3.8rem);text-wrap:balance}
+.case-intro-visual .introband .sub{font-size:1.04rem;line-height:1.63;margin-top:15px}
+.case-intro-visual .portfolio-impact{padding-top:25px;margin-top:28px;border-top:1px solid #c8d9dc}
+.case-intro-visual .portfolio-impact h2{margin-bottom:20px}
+.case-intro-visual .impact-grid{gap:14px}
+.case-intro-visual .impact-stat{padding-inline:15px 0;gap:7px;min-width:0}
+.case-intro-visual .impact-stat:first-child{padding-left:0}
+.case-intro-visual .impact-stat strong{font-size:clamp(1.7rem,3.4vw,2.9rem)}
+.case-intro-visual .impact-stat span{font-size:.92rem;line-height:1.42}
+.case-intro-visual .impact-note{margin-top:15px}
+.case-intro-image{position:relative;min-height:365px;margin:0;overflow:hidden;border:1px solid #c4d6db;border-radius:20px 20px 62px 20px;background:#d1e0e5;box-shadow:0 12px 32px #1a304b13}
+.case-intro-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center}
+html[data-theme=dark] .case-intro-visual{background:linear-gradient(115deg,#182b3d 58%,#18372f 100%);border-color:#3c536a}
+html[data-theme=dark] .case-intro-visual .introband,html[data-theme=dark] .case-intro-visual .portfolio-impact{background:transparent}
+html[data-theme=dark] .case-intro-visual .portfolio-impact{border-top-color:#41615f}
+html[data-theme=dark] .case-intro-image{border-color:#41615f;background:#1a3039;box-shadow:0 12px 32px #020e1440}
+@media(max-width:850px){.case-intro-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:24px}.case-intro-visual .impact-grid{gap:10px}.case-intro-visual .impact-stat{padding-left:10px}.case-intro-visual .impact-stat span{font-size:.83rem}}
+@media(max-width:700px){.case-intro-visual{padding:30px 0}.case-intro-grid{grid-template-columns:1fr;gap:25px}.case-intro-visual .introband h1{font-size:clamp(2.4rem,8vw,3.5rem)}.case-intro-visual .impact-grid{grid-template-columns:1fr;gap:14px}.case-intro-visual .impact-stat,.case-intro-visual .impact-stat:first-child{padding-left:15px}.case-intro-visual .impact-stat strong{font-size:2.35rem}.case-intro-visual .impact-stat span{font-size:.94rem}.case-intro-image{min-height:0;aspect-ratio:16/10;border-radius:16px 16px 45px 16px}}
