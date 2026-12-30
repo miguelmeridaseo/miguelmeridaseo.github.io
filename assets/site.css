@@ -456,3 +456,15 @@ html[data-theme=dark] .case-intro-visual .portfolio-impact{border-top-color:#416
 html[data-theme=dark] .case-intro-image{border-color:#41615f;background:#1a3039;box-shadow:0 12px 32px #020e1440}
 @media(max-width:850px){.case-intro-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:24px}.case-intro-visual .impact-grid{gap:10px}.case-intro-visual .impact-stat{padding-left:10px}.case-intro-visual .impact-stat span{font-size:.83rem}}
 @media(max-width:700px){.case-intro-visual{padding:30px 0}.case-intro-grid{grid-template-columns:1fr;gap:25px}.case-intro-visual .introband h1{font-size:clamp(2.4rem,8vw,3.5rem)}.case-intro-visual .impact-grid{grid-template-columns:1fr;gap:14px}.case-intro-visual .impact-stat,.case-intro-visual .impact-stat:first-child{padding-left:15px}.case-intro-visual .impact-stat strong{font-size:2.35rem}.case-intro-visual .impact-stat span{font-size:.94rem}.case-intro-image{min-height:0;aspect-ratio:16/10;border-radius:16px 16px 45px 16px}}
+
+/* Compact result pictograms, separate from animated numeric text. */
+.cardmetric-row{display:flex;align-items:center;gap:11px;min-width:0}
+.case-metric-icon{display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:9px;color:#147e73;background:#e2f1ef}
+.case-metric-icon svg{width:22px;height:22px;display:block}
+.cardmetric-row .cardmetric{min-width:0;white-space:nowrap}
+html[data-theme=dark] .case-metric-icon{background:#284e46;color:#9be2c7}
+html[data-theme=dark] .casecard:is([href*="fabricacion-b2b"],[href*="fabricacion-personalizada"],[href*="seleccion-internacional"]) .case-metric-icon{background:#304c62;color:#a6d9e8}
+html[data-theme=dark] .casecard[href*="consultoria-geo"] .case-metric-icon{background:#494068;color:#d9c6fb}
+@media(max-width:700px){.case-metric-icon{width:30px;height:30px;flex-basis:30px}.case-metric-icon svg{width:20px;height:20px}.cardmetric-row{gap:9px}}
+
+@media(min-width:701px) and (max-width:950px){.cardmetric-row{gap:7px}.cardmetric-row .cardmetric{font-size:clamp(1.45rem,3vw,2.1rem)}.case-metric-icon{width:27px;height:27px;flex-basis:27px}.case-metric-icon svg{width:18px;height:18px}}
