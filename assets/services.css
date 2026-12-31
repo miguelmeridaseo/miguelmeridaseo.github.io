@@ -187,3 +187,19 @@ html[data-theme=dark] .service-card-photo{background:#203e3b}
 html[data-theme=dark] .contact-form-panel{background:var(--dark-elevated)}
 @media(max-width:850px){.contact-form-layout{grid-template-columns:1fr}.contact-form-side .contact-form-aside{max-width:none}}
 @media(max-width:700px){.service-editorial-grid,.contact-form-grid{grid-template-columns:1fr;gap:20px}.service-editorial-grid article{padding-top:17px}.contact-form-actions .btn{width:100%}.contact-form-note{max-width:none;text-align:center;width:100%}}
+
+/* Related success stories share a single panel instead of repeating full-width banners. */
+.service-proof-group .service-proof-panel{border:1px solid #c7dcd6;border-radius:16px;background:linear-gradient(135deg,#eaf5f1,#f4f8fa);padding:clamp(20px,3vw,32px);overflow:hidden}
+.service-proof-group .service-proof-panel>h2{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.2;margin:0 0 20px}
+.service-proof-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #c7dcd6}
+.service-proof-group .service-case{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;background:transparent;border:0;border-radius:0;padding:24px clamp(18px,3vw,30px) 2px 0}
+.service-proof-group .service-case+.service-case{border-left:1px solid #c7dcd6;padding-right:0;padding-left:clamp(18px,3vw,30px)}
+.service-proof-group .service-case h3{font-size:clamp(1.25rem,2.1vw,1.62rem);line-height:1.24;margin:0;letter-spacing:-.025em}
+.service-proof-group .service-case p{margin:10px 0 0}
+.service-proof-group .service-case .service-card-link{margin-top:auto;justify-content:flex-start;gap:12px}
+.service-proof-group .service-case:hover .service-card-link{text-decoration:underline;text-underline-offset:3px}
+.service-proof-group .service-case:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+html[data-theme=dark] .service-proof-group .service-proof-panel{background:linear-gradient(135deg,#203f35,#1b3444);border-color:#426b58}
+html[data-theme=dark] .service-proof-group .service-case{background:transparent}
+html[data-theme=dark] .service-proof-cards,html[data-theme=dark] .service-proof-group .service-case+.service-case{border-color:#426b58}
+@media(max-width:700px){.service-proof-cards{grid-template-columns:1fr}.service-proof-group .service-case{padding:18px 0;gap:12px}.service-proof-group .service-case+.service-case{border-left:0;border-top:1px solid #c7dcd6;padding:18px 0 0}.service-proof-group .service-proof-panel>h2{margin-bottom:14px}}
