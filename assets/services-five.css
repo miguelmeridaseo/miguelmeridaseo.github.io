@@ -1,0 +1,11 @@
+/* Five-service hub: balanced rows without an isolated card. */
+@media(min-width:901px){
+ .service-catalog .service-grid-five{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .service-catalog .service-grid-five>.service-card{grid-column:span 2}
+ .service-catalog .service-grid-five>.service-card:nth-child(n+4){grid-column:span 3}
+ .service-catalog .service-grid-five .service-card-photo{aspect-ratio:auto;height:clamp(150px,17vw,205px)}
+}
+@media(min-width:701px) and (max-width:900px){
+ .service-catalog .service-grid-five>.service-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .service-catalog .service-grid-five>.service-card:first-child .service-card-photo{aspect-ratio:auto;height:100%;min-height:180px;object-fit:cover}
+}

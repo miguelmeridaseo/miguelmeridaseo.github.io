@@ -85,3 +85,47 @@ if(menu&&links){menu.onclick=()=>{let open=links.classList.toggle('open'); menu.
     if(!stage||reduced.matches)return;stage.classList.remove('motion-stage');void stage.offsetWidth;stage.classList.add('motion-stage');
   }));
 })();
+
+
+/* Magnetic CTAs: bounded hover response, with touch and reduced-motion fallbacks. */
+(() => {
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = [...document.querySelectorAll('a.btn,button.btn,a.navcontact')];
+  if (!buttons.length) return;
+  const reset = el => {
+    el.style.removeProperty('--magnet-x');
+    el.style.removeProperty('--magnet-y');
+  };
+  const enabled = () => fine.matches && !reduced.matches;
+  const sync = () => buttons.forEach(el => {
+    el.classList.toggle('magnetic-btn', enabled());
+    if (!enabled()) reset(el);
+  });
+  const clamp = (v, limit) => Math.max(-limit, Math.min(limit, v));
+  buttons.forEach(el => {
+    let origin = null;
+    const release = () => {origin=null;reset(el);};
+    el.addEventListener('pointerenter', event => {
+      if (!enabled() || event.pointerType !== 'mouse' || el.disabled || el.matches(':focus-visible')) return;
+      origin = el.getBoundingClientRect();
+    }, {passive:true});
+    el.addEventListener('pointermove', event => {
+      if (!enabled() || event.pointerType !== 'mouse' || el.disabled || el.matches(':focus-visible')) return;
+      if (!origin) origin = el.getBoundingClientRect();
+      if (!origin.width || !origin.height) return;
+      const x = clamp((event.clientX - origin.left - origin.width/2) * .17, 7);
+      const y = clamp((event.clientY - origin.top - origin.height/2) * .23, 5);
+      el.style.setProperty('--magnet-x',x.toFixed(2)+'px');
+      el.style.setProperty('--magnet-y',y.toFixed(2)+'px');
+    }, {passive:true});
+    el.addEventListener('pointerleave', release, {passive:true});
+    el.addEventListener('pointercancel', release, {passive:true});
+    el.addEventListener('blur', release);
+    addEventListener('scroll', release, {passive:true});
+    addEventListener('resize', release, {passive:true});
+  });
+  fine.addEventListener?.('change',sync);
+  reduced.addEventListener?.('change',sync);
+  sync();
+})();
