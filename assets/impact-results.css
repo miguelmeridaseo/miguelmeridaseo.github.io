@@ -63,3 +63,10 @@
 .experience .career-main>.timeline{flex:1 1 auto}
 .experience .career-cta{margin:0;flex:0 0 auto}
 @media(max-width:700px){.experience .career-main{gap:20px}}
+
+/* Align the trajectory section introduction with the same two-column grid below. */
+.experience .sectionhead{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:58px}
+.experience .sectionhead>p{justify-self:start;max-width:none}
+.experience .career{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.experience .sectionhead{column-gap:30px}}
+@media(max-width:700px){.experience .sectionhead,.experience .career{grid-template-columns:minmax(0,1fr);gap:22px}}
