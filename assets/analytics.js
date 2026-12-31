@@ -15,20 +15,34 @@ function revealLine(){cancelAnimationFrame(frame);progress=1;if(motionPreference
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){visible=true;panel.classList.add('motion-chart-visible');io.disconnect();revealLine();}},{threshold:.2});io.observe(wrap);}else {visible=true;panel.classList.add('motion-chart-visible');}
 function badge(m){
  const a=m.values[0],b=m.values.at(-1),delta=b-a,d=m.digits||0;
- if(m.temporal&&m.values.length>1){
-  if(m.lowerBetter)return {label:delta<0?"Mejora de posición":delta>0?"Retroceso de posición":"Sin cambio",value:fmt(Math.abs(delta),d)+" puestos",tone:delta<0?"positive":delta>0?"neutral":"neutral"};
-  if(m.unit==="%")return {label:"Variación en puntos porcentuales",value:(delta>0?"+":"")+fmt(delta,2)+" pp",tone:delta>0?"positive":"neutral"};
-  return {label:"Variación entre puntos",value:a!==0?(delta>0?"+":"")+fmt(delta/a*100,1)+"%":(delta>0?"+":"")+fmt(delta,d)+" "+m.unit,tone:delta>0?"positive":"neutral"};
+ if(m.displayShare)return {label:"Proporción dentro de la muestra",value:m.displayShare,tone:"share"};
+ if(m.temporal&&m.values.length>1&&!m.noGrowth){
+  if(m.lowerBetter)return {label:delta<0?"Mejora de posición":delta>0?"Retroceso de posición":"Sin cambio",value:fmt(Math.abs(delta),d)+" puestos "+(delta<0?"mejor":delta>0?"peor":""),tone:delta<0?"positive":delta>0?"negative":"neutral"};
+  if(m.unit==="%")return {label:"Variación en puntos porcentuales",value:(delta>0?"+":"")+fmt(delta,2)+" pp",tone:delta>0?"positive":delta<0?"negative":"neutral"};
+  const published=/^[+−-]\d[\d.,]*%$/.test(m.stat);
+  if(a===0)return {label:"Cambio absoluto (base cero)",value:(delta>0?"+":"")+fmt(delta,d)+" "+m.unit,tone:delta>0?"positive":"neutral"};
+  const value=published?m.stat:(delta>0?"+":"")+fmt(delta/a*100,1)+"%";
+  return {label:"Variación entre periodos comparados",value,tone:delta>0?"positive":delta<0?"negative":"neutral"};
  }
  return null;
+}
+function headline(m){
+ if(m.temporal&&m.values.length>1&&!m.noGrowth&&(/^[+−-]\d[\d.,]*%$/.test(m.stat)||m.lowerBetter&&m.stat.includes("→")))return short(m,m.values.at(-1));
+ return m.stat;
+}
+function valueGroup(m,cls){
+ const wrap=make("div","impact-metric-value"),number=make("strong",cls,headline(m)),change=badge(m);
+ wrap.append(number);
+ if(change)wrap.append(make("span","impact-delta impact-"+change.tone,change.value));
+ return wrap;
 }
 function comparePair(m){return m.temporal&&m.values.length>1?[0,m.values.length-1]:m.values.slice(0,Math.min(m.values.length,2)).map((_,i)=>i)}
 const overview=make("div","dashboard-overview"); const overviewTitle=make("h3","dashboard-overview-title","Resultados clave de un vistazo");overview.append(overviewTitle);const overviewGrid=make("div","dashboard-overview-grid");overview.append(overviewGrid);
 picks.filter(i=>metrics[i]).forEach(i=>{
- const m=metrics[i],card=make("button","dashboard-mini");card.type="button";card.dataset.metric=i;card.append(make("span","dashboard-mini-name",m.tab),make("strong","dashboard-mini-stat",m.stat));
+ const m=metrics[i],card=make("button","dashboard-mini");card.type="button";card.dataset.metric=i;card.append(make("span","dashboard-mini-name",m.tab),valueGroup(m,"dashboard-mini-stat"));
  const ids=comparePair(m),max=Math.max(...ids.map(j=>m.values[j]),1e-10);
  for(const j of ids){const row=make("div","dashboard-mini-row"),label=make("div","dashboard-mini-label");label.append(make("span","",m.periods[j]),make("b","",short(m,m.values[j])));const track=make("div","dashboard-mini-track"),fill=make("i",j===ids.at(-1)?"current":"");fill.style.width=Math.max(0,m.values[j]/max*100)+"%";track.append(fill);row.append(label,track);card.append(row)}
- card.append(make("small","dashboard-mini-caption",m.temporal?(m.values.length>2?"Primer y último punto disponibles":"Periodo comparado"):"Indicador seleccionado"));card.onclick=()=>{choose(i);tabs.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};overviewGrid.append(card);
+ card.append(make("small","dashboard-mini-caption",m.displayPeriod||m.caption));card.onclick=()=>{choose(i);tabs.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};overviewGrid.append(card);
 });
 panel.before(overview);
 const selectorLabel=make("h3","dashboard-selector-label","Explorar indicadores");tabs.before(selectorLabel);
@@ -39,8 +53,7 @@ function summary(m){
  const a=m.values[0],b=m.values.at(-1);
  const first=make("div","dashboard-read-item");first.append(make("span","",m.periods[0]),make("strong","",short(m,a)));
  const last=make("div","dashboard-read-item");last.append(make("span","",m.periods.at(-1)),make("strong","",short(m,b)));
- const change=badge(m),delta=make("div","dashboard-read-item dashboard-change "+change.tone);delta.append(make("span","",change.label),make("strong","",change.value));
- reading.append(first,last,delta);
+ const change=badge(m);reading.append(first,last);if(change){const delta=make("div","dashboard-read-item dashboard-change "+change.tone);delta.append(make("span","",change.label),make("strong","",change.value));reading.append(delta);}
  }else{
  const main=make("div","dashboard-read-item");main.append(make("span","",m.values.length===1?"Dato registrado":"Distinción de categorías"),make("strong","",m.values.length===1?short(m,m.values[0]):m.stat));
  reading.append(main);
@@ -74,8 +87,8 @@ function drawLine(){
  if(i===0||i===points.length-1||i%labelStep===0){ctx.textBaseline="top";ctx.fillStyle=palette.muted;ctx.font=(W<420?"10":"11")+"px system-ui";ctx.textAlign=i===0?"left":i===points.length-1?"right":"center";ctx.fillText(m.periods[i],x,pad.t+ph+13,Math.max(30,pw/Math.max(2,points.length/labelStep))); }
  if(isSelected||i===0||i===points.length-1||(W>700&&points.length<=7)){const text=short(m,m.values[i]);ctx.font="600 11px system-ui";const tw=ctx.measureText(text).width+10,xx=Math.min(W-tw-1,Math.max(1,x-tw/2));const yy=Math.max(4,y-24);ctx.fillStyle=isSelected?palette.selected:palette.badge;ctx.fillRect(xx,yy,tw,19);ctx.fillStyle=isSelected?palette.selectedText:palette.text;ctx.textBaseline="middle";ctx.textAlign="center";ctx.fillText(text,xx+tw/2,yy+9.5);}});ctx.restore();
 }
-function choose(i){active=i;const m=metrics[i];selected=m.values.length-1;$("chart-name").textContent=m.name;$("chart-stat").textContent=m.stat;$("chart-caption").textContent=m.caption;$("data-unit").textContent=m.unit;$("data-rows").replaceChildren();m.periods.forEach((v,j)=>{const row=make("tr");row.append(make("td","",v),make("td","",fmt(m.values[j],m.digits)));$("data-rows").append(row)});[...tabs.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));[...overviewGrid.children].forEach(el=>el.setAttribute("aria-pressed",String(+el.dataset.metric===i)));canvas.setAttribute("aria-label",m.name+". "+m.caption+". Consulta los datos de la gráfica.");summary(m);note.textContent=m.note||"";note.hidden=!m.note; cancelAnimationFrame(frame);progress=1;if(m.kind==="line")drawLine();else drawBars(m);select(selected);if(m.kind==="line"&&visible)revealLine();}
-metrics.forEach((m,i)=>{const b=make("button","metric-switch-btn");b.type="button";b.style.setProperty("--metric","#26866d");b.append(make("span","",m.tab),make("strong","",m.stat));b.onclick=()=>choose(i);tabs.append(b)});
+function choose(i){active=i;const m=metrics[i];selected=m.values.length-1;$("chart-name").textContent=m.name;const chartStat=$("chart-stat");chartStat.classList.add("chart-impact-stat");chartStat.replaceChildren(valueGroup(m,"impact-chart-number"),make("small","impact-metric-period",m.displayPeriod||m.caption));$("chart-caption").textContent=m.caption;$("data-unit").textContent=m.unit;$("data-rows").replaceChildren();m.periods.forEach((v,j)=>{const row=make("tr");row.append(make("td","",v),make("td","",fmt(m.values[j],m.digits)));$("data-rows").append(row)});[...tabs.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));[...overviewGrid.children].forEach(el=>el.setAttribute("aria-pressed",String(+el.dataset.metric===i)));canvas.setAttribute("aria-label",m.name+". "+m.caption+". Consulta los datos de la gráfica.");summary(m);note.textContent=m.note||"";note.hidden=!m.note; cancelAnimationFrame(frame);progress=1;if(m.kind==="line")drawLine();else drawBars(m);select(selected);if(m.kind==="line"&&visible)revealLine();}
+metrics.forEach((m,i)=>{const b=make("button","metric-switch-btn");b.type="button";b.style.setProperty("--metric","#26866d");b.append(make("span","",m.tab),valueGroup(m,"impact-tab-number"));b.onclick=()=>choose(i);tabs.append(b)});
 canvas.addEventListener("pointermove",e=>{if(metrics[active].kind!=="line"||!points.length)return;const x=e.clientX-canvas.getBoundingClientRect().left;const i=points.reduce((best,p,j)=>Math.abs(p[0]-x)<Math.abs(points[best][0]-x)?j:best,0);if(i!==selected)select(i)});
 canvas.addEventListener("pointerdown",e=>{if(metrics[active].kind!=="line"||!points.length)return;const x=e.clientX-canvas.getBoundingClientRect().left;select(points.reduce((best,p,j)=>Math.abs(p[0]-x)<Math.abs(points[best][0]-x)?j:best,0))});
 canvas.tabIndex=0;canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();select(Math.max(0,Math.min(metrics[active].values.length-1,selected+(e.key==="ArrowLeft"?-1:1))))});

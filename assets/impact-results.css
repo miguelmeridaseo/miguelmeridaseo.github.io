@@ -1,0 +1,52 @@
+/* Result cards and comparative KPIs: observed values first, comparable change second. */
+.impact-comparison{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;line-height:1.35;color:var(--muted);font-size:.77rem}
+.impact-delta{display:inline-flex!important;align-items:center;align-self:center;max-width:100%;margin:0!important;padding:4px 8px;border-radius:6px;font-size:.75rem!important;font-weight:750!important;letter-spacing:0!important;line-height:1.35;white-space:normal;color:var(--green)!important;background:var(--lightgreen)}
+.impact-delta.impact-neutral{color:var(--muted)!important;background:var(--paper);border:1px solid var(--line)}
+.impact-delta.impact-negative{color:var(--coral-dark)!important;background:var(--paper);border:1px solid var(--line)}
+.impact-delta.impact-share{color:var(--green)!important;background:var(--lightgreen)}
+.casecard .metriclabel{line-height:1.45}
+.casecard .cardmetric{white-space:normal;overflow-wrap:anywhere}
+.impact-micro .microplot{height:59px;margin:4px 0 5px}
+.impact-micro .microcaption>span{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.impact-micro .microcaption>span:last-child{text-align:right}
+.impact-micro .microcaption b{font-size:.91rem;color:var(--ink);font-weight:710;font-variant-numeric:tabular-nums}
+.impact-micro .microcaption small{font-size:.71rem;color:var(--muted)}
+.impact-approx{display:block;color:var(--muted);font-size:.67rem;margin-top:5px}
+.impact-no-comparison{margin:5px 0;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:12px;line-height:1.45;display:grid;gap:4px}
+.impact-no-comparison>strong{font-size:1.09rem;color:var(--ink)}
+.impact-no-comparison>span{font-size:.78rem;color:var(--muted)}
+.impact-kpi .impact-kpi-value{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.impact-kpi .impact-kpi-value>b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.impact-kpi .impact-kpi-label{line-height:1.4;margin-top:7px}
+.impact-kpi small{line-height:1.5;margin-top:5px}
+.impact-metric-value{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.impact-metric-value>strong{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.impact-metric-period{display:block;color:var(--muted);font-size:.75rem;line-height:1.4;font-weight:500;letter-spacing:0;margin-top:5px}
+.dashboard-mini .impact-metric-value .dashboard-mini-stat{margin:0}
+.dashboard-mini .impact-metric-value .impact-delta,.metric-switch-btn .impact-metric-value .impact-delta{font-size:.69rem!important;padding:3px 6px}
+.analytics-heading .chart-impact-stat{text-align:right;max-width:48%}
+.analytics-heading .chart-impact-stat .impact-metric-value{justify-content:flex-end}
+.analytics-heading .chart-impact-stat .impact-chart-number{color:var(--green);font-size:clamp(1.25rem,2.7vw,2rem);font-weight:800;letter-spacing:-.04em}
+.dashboard-read-item.dashboard-change>strong{font-size:1rem}
+.education.education-visual{align-self:start;padding:clamp(20px,3vw,27px);overflow:hidden}
+.education-visual .editem:last-of-type{margin-bottom:18px;padding-bottom:0;border-bottom:0}
+.education-figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--paper);border:1px solid var(--line)}
+.education-figure img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.education-figure{aspect-ratio:16/9}.analytics-heading .chart-impact-stat{max-width:100%;text-align:left}.analytics-heading .chart-impact-stat .impact-metric-value{justify-content:flex-start}.impact-kpi .impact-kpi-value{gap:7px}}
+
+/* Short interpretation beside the evidence, without implying unsupported attribution. */
+.case-business{background:var(--paper);padding:26px 0}
+.case-business-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(16px,3vw,34px);align-items:center;padding:clamp(19px,3vw,28px);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;background:var(--white)}
+.case-business-heading>p{font-size:.77rem;line-height:1.4;font-weight:700;color:var(--green);margin:0 0 7px}
+.case-business-heading h2{font-size:clamp(1.3rem,2.4vw,1.95rem);line-height:1.16;letter-spacing:-.03em;margin:0}
+.case-business-description{color:var(--muted);font-size:.98rem;line-height:1.66;margin:0}
+.yoy-value{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.yoy-value>strong{font-variant-numeric:tabular-nums;color:var(--green);font-size:clamp(1.65rem,2.8vw,2.45rem);font-weight:780;line-height:1.15;letter-spacing:-.045em}
+@media(max-width:700px){.case-business-inner{grid-template-columns:1fr;gap:12px}.case-business{padding:18px 0}}
+
+/* When a chart headline is a total, the accompanying period states the comparison explicitly. */
+.dashboard-section .analytics-heading>.chart-impact-stat{display:block;white-space:normal;font-weight:650;letter-spacing:0;font-size:1rem}
+.chart-impact-stat .impact-metric-value .impact-chart-number{display:inline}
+.dashboard-mini .dashboard-mini-caption{min-height:2.4em;font-size:.73rem;line-height:1.4}
+.metric-switch-btn .impact-metric-value{gap:4px}
+.metric-switch-btn .impact-tab-number{font-size:.92rem!important;line-height:1.15}
