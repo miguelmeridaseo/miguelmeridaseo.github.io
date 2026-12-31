@@ -5,6 +5,9 @@
   function projection(z){const world=size*2**z, sine=Math.sin(lat*Math.PI/180);return {x:(lon+180)/360*world,y:(.5-Math.log((1+sine)/(1-sine))/(4*Math.PI))*world};}
   document.querySelectorAll('[data-location-map]').forEach(view=>{
     const layer=view.querySelector('.location-tiles'),status=view.querySelector('.location-map-status'),buttons=[...view.querySelectorAll('[data-map-zoom]')];
+    const container=view.closest('.location-map'),gate=container.querySelector('[data-map-gate]'),show=container.querySelector('[data-map-show]'),hide=container.querySelector('[data-map-hide]');
+    if(!gate||!show||!hide)return;
+    show.hidden=false;
     let zoom=initialZoom,center=projection(zoom),started=false,drag=null,tiles=new Map(),raf=0,generation=0;
     function schedule(){if(!started||raf)return;raf=requestAnimationFrame(()=>{raf=0;render();});}
     function render(){
@@ -34,14 +37,16 @@
     }
     function changeZoom(delta){const next=Math.max(minZoom,Math.min(maxZoom,zoom+delta));if(next===zoom)return;const ratio=2**(next-zoom);center={x:center.x*ratio,y:center.y*ratio};zoom=next;schedule();}
     function reset(){zoom=initialZoom;center=projection(zoom);schedule();}
-    function start(){if(started)return;started=true;render();if('ResizeObserver'in window){new ResizeObserver(schedule).observe(view);}else window.addEventListener('resize',schedule,{passive:true});}
-    buttons.forEach(b=>b.addEventListener('click',()=>{start();changeZoom(Number(b.dataset.mapZoom));}));
-    view.querySelector('[data-map-reset]').addEventListener('click',()=>{start();reset();});
-    view.addEventListener('keydown',e=>{if(e.target!==view)return;const move={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];if(move){e.preventDefault();start();center.x+=move[0];center.y+=move[1];schedule();}else if(e.key==='+'||e.key==='-'||e.key==='='){e.preventDefault();start();changeZoom(e.key==='-'?-1:1);}});
-    view.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;start();drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};view.setPointerCapture(e.pointerId);});
+    function start(){if(started)return;started=true;gate.hidden=true;view.hidden=false;hide.hidden=false;zoom=initialZoom;center=projection(zoom);render();view.focus();}
+    function stop(){if(!started)return;started=false;generation++;if(raf)cancelAnimationFrame(raf);raf=0;drag=null;layer.style.transform='';for(const img of tiles.values()){img.onload=img.onerror=null;img.remove();}tiles.clear();status.textContent='Cargando mapa de Toledo…';status.hidden=false;view.hidden=true;hide.hidden=true;gate.hidden=false;show.focus();}
+    show.addEventListener('click',start);hide.addEventListener('click',stop);
+    if('ResizeObserver'in window)new ResizeObserver(schedule).observe(view);else window.addEventListener('resize',schedule,{passive:true});
+    buttons.forEach(b=>b.addEventListener('click',()=>{if(started)changeZoom(Number(b.dataset.mapZoom));}));
+    view.querySelector('[data-map-reset]').addEventListener('click',()=>{if(started)reset();});
+    view.addEventListener('keydown',e=>{if(!started||e.target!==view)return;const move={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];if(move){e.preventDefault();center.x+=move[0];center.y+=move[1];schedule();}else if(e.key==='+'||e.key==='-'||e.key==='='){e.preventDefault();if(started)changeZoom(e.key==='-'?-1:1);}});
+    view.addEventListener('pointerdown',e=>{if(!started||e.button!==0||e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};view.setPointerCapture(e.pointerId);});
     view.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;layer.style.transform='translate('+drag.dx+'px,'+drag.dy+'px)';});
     function end(e,commit){if(!drag||drag.id!==e.pointerId)return;if(commit){center.x-=drag.dx;center.y-=drag.dy;}drag=null;layer.style.transform='';schedule();}
     view.addEventListener('pointerup',e=>end(e,true));view.addEventListener('pointercancel',e=>end(e,false));
-    if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();start();}},{rootMargin:'150px'});obs.observe(view);}else start();
   });
 })();
