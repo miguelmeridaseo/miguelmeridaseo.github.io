@@ -1,0 +1,10 @@
+/* Contact privacy acknowledgement and privacy information page. */
+.contact-privacy-consent{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px 0;color:var(--ink);font-size:.92rem;line-height:1.55}
+.contact-privacy-consent input{appearance:auto;flex:0 0 19px;width:19px;height:19px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.contact-privacy-consent input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.contact-privacy-consent label{cursor:pointer}
+.contact-privacy-consent a,.contact-privacy-document p a{font-weight:680;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.contact-privacy-document{max-width:820px;margin:0 auto}
+.contact-privacy-document h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.25;margin:28px 0 10px}
+.contact-privacy-document h2:first-child{margin-top:0}
+.contact-privacy-document p{font-size:1.02rem;line-height:1.72;color:var(--muted)}
