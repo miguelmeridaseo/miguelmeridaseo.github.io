@@ -43,12 +43,7 @@ html[data-theme=dark] .service-dropdown{box-shadow:0 12px 30px #020b1460}
 .service-heading p{margin-top:12px;max-width:700px;color:var(--muted)}
 .service-catalog{background:var(--paper)}
 .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.service-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 6px 20px #17243106;transition:transform .18s,border-color .18s,box-shadow .18s;border-top:4px solid var(--green)}
-.service-card[data-service="geo"]{border-top-color:#9283bf}
-.service-card[data-service="seo-local"]{border-top-color:#527f9a}
-.service-card[data-service="auditoria-seo"]{border-top-color:#bd8877}
-.service-card[data-service="contenidos"]{border-top-color:#639b84}
-.service-card[data-service="consultoria-seo"]{border-top-color:#6f819f}
+.service-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 6px 20px #17243106;transition:transform .18s,border-color .18s,box-shadow .18s;border-top:4px solid var(--focus-accent,var(--green))}
 .service-card:hover,.service-card:focus-visible{border-color:var(--green);box-shadow:0 12px 28px #17243114;transform:translateY(-3px)}
 .service-card h3{font-size:1.42rem;letter-spacing:-.03em;line-height:1.2}
 .service-card p{color:var(--muted);font-size:.98rem}
@@ -144,10 +139,6 @@ html[data-theme=dark] .service-card-photo{background:#203e3b}
 
 /* Sector hub: a balanced two-by-two catalogue, with the shared card design. */
 .sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.sector-grid .service-card[data-sector="industrial"]{border-top-color:#527f9a}
-.sector-grid .service-card[data-sector="cerrajeros"]{border-top-color:#639b84}
-.sector-grid .service-card[data-sector="servicios-tecnicos"]{border-top-color:#6f819f}
-.sector-grid .service-card[data-sector="dentistas"]{border-top-color:#9283bf}
 .service-fit p+p{margin-top:14px}
 .service-fit p a,.service-steps p a,.service-heading p a,.aboutcopy p a,.skill p a,.result-block p a{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-weight:650}
 @media(min-width:951px) and (max-width:1120px){.navlinks{gap:12px;font-size:.88rem}.navin{gap:12px}.service-nav{gap:0}}
@@ -203,3 +194,9 @@ html[data-theme=dark] .service-proof-group .service-proof-panel{background:linea
 html[data-theme=dark] .service-proof-group .service-case{background:transparent}
 html[data-theme=dark] .service-proof-cards,html[data-theme=dark] .service-proof-group .service-case+.service-case{border-color:#426b58}
 @media(max-width:700px){.service-proof-cards{grid-template-columns:1fr}.service-proof-group .service-case{padding:18px 0;gap:12px}.service-proof-group .service-case+.service-case{border-left:0;border-top:1px solid #c7dcd6;padding:18px 0 0}.service-proof-group .service-proof-panel>h2{margin-bottom:14px}}
+
+/* The accent is a category cue, not a hover or selection indicator. */
+.service-card{border-top-color:var(--focus-accent,var(--green))}
+.service-card:hover,.service-card:focus-visible{border-top-color:var(--focus-accent,var(--green))}
+.service-card .service-focus{display:block;color:var(--focus-text,var(--green));font-size:.77rem;line-height:1.4;font-weight:720;letter-spacing:.015em;margin-bottom:-5px}
+html[data-theme=dark] .service-card[data-service="consultoria-seo"],html[data-theme=dark] .service-card[data-sector="industrial"],html[data-theme=dark] .service-card[data-sector="servicios-tecnicos"]{background:linear-gradient(145deg,#1a3b32,#163027)}

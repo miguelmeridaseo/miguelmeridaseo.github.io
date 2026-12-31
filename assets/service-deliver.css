@@ -1,6 +1,6 @@
 /* Visual deliverables panel — outcome-oriented, no invented metrics or hidden content. */
 .service-deliver.deliver-visual{position:relative;overflow:hidden;padding:clamp(18px,2.4vw,27px);border:1px solid #263d4e;border-radius:20px;background:#142637;color:#f5f9fb;box-shadow:0 12px 30px #152b3c18;isolation:isolate}
-.service-deliver.deliver-visual::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#63c9b3,#3a8188);z-index:-1}
+.service-deliver.deliver-visual::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--focus-accent,#63c9b3);z-index:-1}
 .service-deliver.deliver-visual h3{color:#f5f9fb;margin:0 0 16px;font-size:clamp(1.17rem,2vw,1.42rem);letter-spacing:-.025em;font-weight:720}
 .service-deliver.deliver-visual .deliver-list{gap:9px}
 .service-deliver.deliver-visual .deliver-item{display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:12px;padding:12px;border:1px solid #ffffff0f;border-radius:12px;background:#ffffff08;color:#d0dde5;font-size:.88rem;line-height:1.45;transition:background .2s ease,border-color .2s ease,transform .2s ease}
