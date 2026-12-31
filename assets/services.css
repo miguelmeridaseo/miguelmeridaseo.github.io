@@ -109,3 +109,35 @@ html[data-theme=dark] .service-case{background:linear-gradient(135deg,#203f35,#1
  .service-proof{padding-bottom:0!important}.service-faq-list summary{padding:15px 17px}.service-faq-list details p{padding:0 17px 17px}
  .service-cta .contact-actions{align-items:center}.service-cta .contact-actions .btn{width:100%;text-align:center}
 }
+
+/* Editorial photography gives service pages their own visual identity. */
+.service-hero-grid{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(28px,4.7vw,60px)}
+.service-hero-visual,.service-hero-copy{min-width:0}
+.service-hero-grid>div{min-width:0}
+.service-hero-grid h1{font-size:clamp(2.4rem,4.65vw,3.8rem);text-wrap:balance}
+.service-hero-photo{margin:0;position:relative;overflow:hidden;width:100%;aspect-ratio:3/2;border-radius:20px 20px 64px 20px;border:1px solid #c4d6db;box-shadow:0 12px 30px #17243116;background:#d9e7e8}
+.service-hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.service-hero-note{color:var(--muted);max-width:620px;margin-top:21px;font-size:.95rem;line-height:1.55}
+.service-hero-note a,.service-faq .service-heading a{color:var(--green);font-weight:680;text-decoration:underline;text-underline-offset:3px}
+.service-hero-note a:hover,.service-faq .service-heading a:hover{color:var(--coral-dark)}
+.service-detail-hero .service-hero-grid h1{font-size:clamp(2.25rem,4.45vw,3.6rem)}
+.service-catalog .service-card-visual{padding:0;gap:0;overflow:hidden;align-items:stretch}
+.service-card-photo{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;display:block;background:var(--lightgreen)}
+.service-card-copy{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:22px;min-width:0}
+.service-card-copy .service-card-link{padding-top:15px;margin-top:auto}
+.service-card-copy p{margin-bottom:5px}
+.service-method .service-steps{gap:18px}
+.service-method .service-steps li{border-left:3px solid var(--green)}
+/* A compact two-column FAQ section balances the longer questions with the rest of each page. */
+.service-faq .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:start;gap:clamp(24px,4.5vw,56px)}
+.service-faq .service-heading{margin:0}
+.service-faq .service-heading p{max-width:24ch}
+.service-faq .service-faq-list{max-width:none;gap:9px}
+.service-faq-list details[open]{border-color:var(--green)}
+.service-faq-list details[open] summary{color:var(--green)}
+html[data-theme=dark] .service-hero-photo{background:#20384d;border-color:#41615f;box-shadow:0 12px 30px #020e1440}
+html[data-theme=dark] .service-card-photo{background:#203e3b}
+@media(min-width:701px) and (max-width:900px){.service-hero-grid{gap:25px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.service-card-copy{padding:18px}.service-hero-photo{border-radius:16px 16px 48px 16px}}
+@media(max-width:700px){.service-hero-grid{grid-template-columns:1fr;gap:25px}.service-hero-grid h1,.service-detail-hero .service-hero-grid h1{font-size:clamp(2.35rem,8vw,3.45rem);text-wrap:initial}.service-hero-photo{aspect-ratio:16/10;border-radius:16px 16px 42px 16px}.service-hero-note{margin-top:16px}.service-card-copy{padding:20px}.service-faq .wrap{grid-template-columns:1fr;gap:20px}.service-faq .service-heading p{max-width:none}}
+
+@media(min-width:701px) and (max-width:900px){.service-catalog .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
