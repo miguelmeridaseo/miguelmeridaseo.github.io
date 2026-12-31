@@ -64,3 +64,5 @@ html[data-theme=dark] .eco-core{border-color:#507f76;background:linear-gradient(
 }
 @media(max-width:350px){.eco-diagram{grid-template-columns:1fr}.eco-node{min-height:0;align-items:center}.eco-center{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.eco-node,.eco-node-plus::after{transition:none}}
+
+.eco-details[data-closed="true"]{display:none}
