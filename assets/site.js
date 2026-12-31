@@ -129,3 +129,13 @@ if(menu&&links){menu.onclick=()=>{let open=links.classList.toggle('open'); menu.
   reduced.addEventListener?.('change',sync);
   sync();
 })();
+
+
+/* Project spotlight follows the pointer, without changing the card layout. */
+(()=>{const fine=matchMedia("(hover: hover) and (pointer: fine)"),reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const cards=[...document.querySelectorAll(".casecard")];if(!cards.length)return;const enabled=()=>fine.matches&&!reduced.matches;
+const sync=()=>cards.forEach(card=>{card.toggleAttribute("data-spotlight",enabled());if(!enabled()){card.style.removeProperty("--spot-x");card.style.removeProperty("--spot-y")}});
+cards.forEach(card=>{let frame=0;let x=0,y=0;card.addEventListener("pointermove",event=>{if(!enabled()||event.pointerType!=="mouse")return;x=event.clientX;y=event.clientY;if(frame)return;frame=requestAnimationFrame(()=>{frame=0;const r=card.getBoundingClientRect();if(!r.width||!r.height)return;card.style.setProperty("--spot-x",Math.max(0,Math.min(r.width,x-r.left)).toFixed(1)+"px");card.style.setProperty("--spot-y",Math.max(0,Math.min(r.height,y-r.top)).toFixed(1)+"px")})},{passive:true});
+card.addEventListener("pointerleave",()=>{if(frame){cancelAnimationFrame(frame);frame=0}},{passive:true})});
+fine.addEventListener?.("change",sync);reduced.addEventListener?.("change",sync);sync();
+})();

@@ -480,3 +480,41 @@ html[data-theme=dark] .casecard[href*="consultoria-geo"] .case-metric-icon{backg
  .btn.magnetic-btn:focus-visible,.navcontact.magnetic-btn:focus-visible{translate:0 0}
  .btn.magnetic-btn:disabled{translate:0 0}
 }
+
+
+/* Editorial image movement, without changing reserved image dimensions. */
+.service-photo-frame{width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--lightgreen);flex:none}
+.service-card-visual .service-photo-frame>.service-card-photo{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+@media(min-width:901px){
+ .service-catalog .service-grid-five .service-photo-frame{aspect-ratio:auto;height:clamp(150px,17vw,205px)}
+}
+@media(min-width:701px) and (max-width:900px){
+ .service-catalog .service-grid-five>.service-card:first-child .service-photo-frame{aspect-ratio:auto;min-height:180px;height:100%}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .service-photo-frame>.service-card-photo,.service-hero-photo>img,.portrait-frame>img,.career-portrait>img,.case-intro-image>img,.education-figure>img{
+   transition:transform .65s cubic-bezier(.22,.8,.25,1);
+ }
+ .service-card-visual:is(:hover,:focus-visible) .service-photo-frame>.service-card-photo,
+ .service-hero-photo:hover>img,.portrait-frame:hover>img,.career-portrait:hover>img,.case-intro-image:hover>img,.education-figure:hover>img{
+   transform:scale(1.045);
+ }
+ /* A restrained moving light on success stories, below all text and charts. */
+ .casecard[data-spotlight]{position:relative;isolation:isolate}
+ .casecard[data-spotlight]::before{
+   content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;
+   background:radial-gradient(circle 230px at var(--spot-x,50%) var(--spot-y,50%),#0f988b20 0%,transparent 75%);
+   transition:opacity .28s ease;
+ }
+ .casecard[data-spotlight] .cardinner{position:relative;z-index:1}
+ .casecard[data-spotlight]:hover::before{opacity:1}
+ .casecard .case-metric-icon{transition:transform .26s cubic-bezier(.2,.8,.25,1)}
+ .casecard:is(:hover,:focus-visible) .case-metric-icon{transform:translateY(-2px) scale(1.055)}
+ .casecard .cardlink span:last-child{transition:translate .24s cubic-bezier(.2,.8,.25,1)}
+ .casecard:is(:hover,:focus-visible) .cardlink span:last-child{translate:3px 0}
+ html[data-theme=dark] .casecard[data-spotlight]::before{background:radial-gradient(circle 230px at var(--spot-x,50%) var(--spot-y,50%),#85dfbc20 0%,transparent 75%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ ::view-transition-group(portfolio-feature){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,.75,.22,1);z-index:2}
+ ::view-transition-old(portfolio-feature),::view-transition-new(portfolio-feature){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,.75,.22,1)}
+}
