@@ -78,3 +78,6 @@ body .result-block p>a:is(:hover,:focus-visible){color:#d0f7e9}
 #sobre-mi .skill{padding:15px 16px;min-height:0;justify-content:flex-start}
 #sobre-mi .skill .ico{width:32px;height:32px;margin-bottom:8px}
 #sobre-mi .skill h3{margin-bottom:4px}
+
+/* Match the height of the profile copy and the four speciality cards on desktop. */
+@media(min-width:701px){#sobre-mi .aboutgrid{align-items:stretch}#sobre-mi .skills{align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr))}#sobre-mi .skill{justify-content:center}}
