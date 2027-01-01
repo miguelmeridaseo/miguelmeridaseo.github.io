@@ -30,6 +30,8 @@
       const result=await response.json();
       if(!response.ok||result.success!==true)throw new Error('El servicio no ha confirmado el envío');
       show('¡Gracias! Tu mensaje se ha enviado.');
+      // Only count successful deliveries, and only with analytics consent.
+      try { await window.meridianTrackLead?.(); } catch {}
       location.assign('/contacto/gracias/');
     }catch(error){
       show('No se ha podido confirmar el envío. Tus datos siguen en el formulario: puedes volver a intentarlo o enviarme un correo directamente.');
