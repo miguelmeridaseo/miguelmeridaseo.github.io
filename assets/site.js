@@ -1,4 +1,32 @@
 
+/* Brand identity: Meridian SEO. Only shared logo/text components, not page content. */
+(() => {
+  document.querySelectorAll('a.brand').forEach(brand => {
+    const label=brand.querySelector(':scope > span');
+    const mark=brand.querySelector('img.brand-mark');
+    if(!label||!mark)return;
+    const seo=document.createElement('strong');
+    seo.textContent='SEO';
+    label.classList.add('brand-name');
+    label.replaceChildren(document.createTextNode('Meridian '),seo);
+    brand.setAttribute('aria-label','Meridian SEO, inicio');
+    mark.src='/assets/brand-mark.svg?v=20270101-brand';
+  });
+  document.querySelectorAll('.pagefooter > .wrap:first-child > div:first-child > b').forEach(el=>{
+    if(el.textContent.trim()==='Miguel Mérida Sanz'){
+      el.textContent='Meridian SEO';
+      if(el.nextElementSibling?.tagName==='SPAN')el.nextElementSibling.textContent='Consultoría SEO y GEO freelance';
+    }
+  });
+  document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(link=>{
+    const url=new URL(link.href,location.href);
+    if(url.origin===location.origin && ['/favicon.ico','/favicon.svg','/apple-touch-icon.png'].includes(url.pathname)){
+      url.searchParams.set('v','20270101-brand');link.href=url.href;
+    }
+  });
+})();
+
+
 /* Light/night preference, shared across every portfolio page. */
 (() => {
  const root=document.documentElement, toggle=document.querySelector('.theme-toggle');

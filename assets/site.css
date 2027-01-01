@@ -542,3 +542,6 @@ html[data-theme=dark]{
 
 /* Preserve the visual treatment of the standalone trajectory section title. */
 .result-block p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Meridian SEO wordmark — compact, accessible and consistent in both themes */
+.brand{gap:9px;white-space:nowrap;flex-shrink:0}.brand .brand-mark{width:37px;height:37px;flex-basis:37px}.brand-name{font-size:1.07rem;line-height:1.1;letter-spacing:-.045em;font-weight:790;white-space:nowrap}.brand-name strong{font-weight:780;color:#147e73;letter-spacing:-.015em}html[data-theme=dark] .brand-name strong{color:#8de1cd}.brand .brand-mark:hover{transform:none}@media(max-width:380px){.brand{gap:6px}.brand .brand-mark{width:32px;height:32px;flex-basis:32px}.brand-name{font-size:.95rem}}
