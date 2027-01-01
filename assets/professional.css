@@ -26,7 +26,7 @@
 .blog-author strong{display:block;font-size:.89rem;line-height:1.4;color:var(--ink)}.blog-author a:hover{text-decoration:underline}.blog-author span{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .blog-article-cover{margin:0;max-width:100%;border-radius:18px;overflow:hidden;aspect-ratio:3/1.65;background:var(--white)}.blog-article-cover img{width:100%;height:100%;object-fit:cover}
 .blog-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:clamp(26px,5vw,62px);align-items:start;max-width:1050px}
-.blog-content{min-width:0;color:var(--ink);font-size:1.06rem;line-height:1.78}.blog-content .article-lead{font-size:1.12rem;line-height:1.75;color:var(--ink);font-weight:500;margin-bottom:24px}
+.blog-content{min-width:0;color:var(--ink);font-size:1.06rem;line-height:1.78}.blog-content .article-lead{font-size:inherit;line-height:inherit;color:var(--ink);font-weight:400;margin-bottom:24px}
 .blog-content h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.24;letter-spacing:-.027em;margin:40px 0 15px;scroll-margin-top:100px}
 .blog-content p+p{margin-top:14px}.blog-content ul{padding-left:22px;margin:16px 0 18px}.blog-content li{padding-left:3px;margin:8px 0}.blog-content li::marker{color:var(--green)}
 .blog-content a,.blog-toc a,.blog-sources a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;font-weight:650}
@@ -59,3 +59,10 @@
 html[data-theme=dark] .toolkit-brand img{filter:invert(1);opacity:.82}
 @media(max-width:850px){.toolkit-strip{justify-content:center;gap:17px 26px}.toolkit-brand{font-size:.88rem}.toolkit-brand img{width:24px;height:24px}}
 @media(max-width:480px){.toolkit-strip{padding:16px 0 0;gap:14px 20px}.toolkit-brand{font-size:.82rem}.toolkit-brand img{width:22px;height:22px}}
+
+/* Editorial adjustments: normal-weight lead, inline CTA buttons with clear contrast, headings without redundant button. */
+.blog-content .blog-article-cta a.btn{text-decoration:none;overflow-wrap:normal}
+.blog-content .blog-article-cta a.btn.primary{color:#fff}
+.blog-content .blog-article-cta a.btn.secondary{color:var(--ink)}
+.blog-section .sectionhead:has(>div:only-child){grid-template-columns:minmax(0,1fr)}
+.blog-section .sectionhead:has(>div:only-child) h2{max-width:none}
