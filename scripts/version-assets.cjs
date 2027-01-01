@@ -57,6 +57,7 @@ function walk(dir) {
     }
   }
 }
+require('./contact-ctas.cjs').applyContactCtas(root);
 walk(root);
 // Apply the release to the existing versioned, dynamically chosen logo URLs and favicon.
 // Keep the original application code and all other string literals unchanged.
