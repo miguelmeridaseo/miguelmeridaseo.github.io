@@ -1,6 +1,9 @@
 
 /* Brand identity: Meridian SEO. Only shared logo/text components, not page content. */
 (() => {
+  const style = document.createElement('style');
+  style.textContent = '.brand .brand-mark.brand-lockup{width:205px;height:53px;flex:0 0 205px;object-fit:contain;border-radius:0}.brand .brand-name[hidden]{display:none!important}@media(max-width:700px){.brand .brand-mark.brand-lockup{width:176px;height:46px;flex-basis:176px}}@media(max-width:380px){.brand .brand-mark.brand-lockup{width:154px;height:40px;flex-basis:154px}}';
+  document.head.append(style);
   document.querySelectorAll('a.brand').forEach(brand => {
     const label=brand.querySelector(':scope > span');
     const mark=brand.querySelector('img.brand-mark');
@@ -10,7 +13,30 @@
     label.classList.add('brand-name');
     label.replaceChildren(document.createTextNode('Meridian '),seo);
     brand.setAttribute('aria-label','Meridian SEO, inicio');
-    mark.src='/assets/brand-mark.svg?v=20270101-brand';
+    mark.src='/assets/brand-mark.svg?v=20270101-meridian-logo';
+    let logoVersion=0;
+    const syncLogo=()=>{
+      const current=++logoVersion;
+      const variant=document.documentElement.dataset.theme==='dark'?'dark':'light';
+      const url='/assets/meridian-logo-'+variant+'.webp?v=20270101-meridian-logo';
+      const preload=new Image();
+      preload.onload=()=>{
+        if(current!==logoVersion)return;
+        mark.src=url;
+        mark.classList.add('brand-lockup');
+        mark.width=800;mark.height=207;
+        label.hidden=true;
+      };
+      preload.onerror=()=>{
+        if(current!==logoVersion)return;
+        mark.src='/assets/brand-mark.svg?v=20270101-meridian-logo';
+        mark.classList.remove('brand-lockup');
+        mark.width=40;mark.height=40;label.hidden=false;
+      };
+      preload.src=url;
+    };
+    syncLogo();
+    document.addEventListener('portfolio-themechange',syncLogo);
   });
   document.querySelectorAll('.pagefooter > .wrap:first-child > div:first-child > b').forEach(el=>{
     if(el.textContent.trim()==='Miguel Mérida Sanz'){
@@ -21,7 +47,7 @@
   document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(link=>{
     const url=new URL(link.href,location.href);
     if(url.origin===location.origin && ['/favicon.ico','/favicon.svg','/apple-touch-icon.png'].includes(url.pathname)){
-      url.searchParams.set('v','20270101-brand');link.href=url.href;
+      url.searchParams.set('v','20270101-meridian-logo');link.href=url.href;
     }
   });
 })();
