@@ -534,7 +534,7 @@ html[data-theme=dark]{
  --accent-audit:#dda18d;--accent-audit-text:#f0b7a4;
  --accent-content:#8bbca3;--accent-content-text:#a6d9bd;
 }
-[data-focus="strategy"],.service-card[data-service="consultoria-seo"],.service-card[data-service="seo"],.service-card[data-sector="industrial"],.service-card[data-sector="servicios-tecnicos"]{--focus-accent:var(--accent-strategy);--focus-text:var(--accent-strategy-text)}
+[data-focus="strategy"],.service-card[data-service="consultoria-seo"],.service-card[data-service="desarrollo-web"],.service-card[data-service="seo"],.service-card[data-sector="industrial"],.service-card[data-sector="servicios-tecnicos"]{--focus-accent:var(--accent-strategy);--focus-text:var(--accent-strategy-text)}
 [data-focus="local"],.service-card[data-service="seo-local"],.service-card[data-sector="cerrajeros"],.service-card[data-sector="dentistas"]{--focus-accent:var(--accent-local);--focus-text:var(--accent-local-text)}
 [data-focus="geo"],.service-card[data-service="geo"]{--focus-accent:var(--accent-geo);--focus-text:var(--accent-geo-text)}
 [data-focus="audit"],.service-card[data-service="auditoria-seo"]{--focus-accent:var(--accent-audit);--focus-text:var(--accent-audit-text)}
