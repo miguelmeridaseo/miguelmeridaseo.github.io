@@ -81,3 +81,30 @@ body .result-block p>a:is(:hover,:focus-visible){color:#d0f7e9}
 
 /* Match the height of the profile copy and the four speciality cards on desktop. */
 @media(min-width:701px){#sobre-mi .aboutgrid{align-items:stretch}#sobre-mi .skills{align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr))}#sobre-mi .skill{justify-content:center}}
+
+/* Global CTA contrast: separate dark background buttons from their surrounding surfaces. */
+html body :is(.case-hero,.result-block,.trajectory-selection,.competency-output,.method,.proof,.pagefooter,.foot) .btn.primary{background:#9be2c8;color:#102e27!important;border-color:#9be2c8;box-shadow:none}
+html body :is(.case-hero,.result-block,.trajectory-selection,.competency-output,.method,.proof,.pagefooter,.foot) .btn.primary:is(:hover,:focus-visible){background:#c2f0df;color:#102e27!important;border-color:#c2f0df}
+html body :is(.case-hero,.result-block,.trajectory-selection,.competency-output,.method,.proof,.pagefooter,.foot) .btn.secondary{background:transparent;color:#fff!important;border-color:#b4cad5}
+html body :is(.case-hero,.result-block,.trajectory-selection,.competency-output,.method,.proof,.pagefooter,.foot) .btn.secondary:is(:hover,:focus-visible){background:#fff;color:#172431!important;border-color:#fff}
+html[data-theme=dark] body .blog-content .blog-article-cta .btn.primary{color:#102e27!important;background:#9be2c8;border-color:#9be2c8}
+html body .btn:focus-visible,html body .navcontact:focus-visible,html body .floating-contact:focus-visible{outline:2px solid #e6a58f;outline-offset:3px}
+.career-hero-cta{margin-top:22px}
+#sobre-mi .skill .ico.skill-icon-link{width:42px;height:42px;font-size:1.35rem;display:grid;place-items:center;flex:none;margin-bottom:9px;color:var(--green);text-decoration:none;transition:background .15s,transform .15s}
+#sobre-mi .skill .ico.skill-icon-link:hover{background:var(--green);color:var(--white);transform:translateY(-2px)}
+#sobre-mi .skill .ico.skill-icon-link:focus-visible,.toolkit-brand:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.toolkit-brand{color:var(--muted);text-decoration:none;transition:color .15s}
+.toolkit-brand:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.toolkit-brand img{width:38px;height:38px;opacity:.92}
+@media(max-width:850px){.toolkit-brand img{width:32px;height:32px}}
+@media(max-width:480px){.toolkit-brand img{width:28px;height:28px}}
+.explorer-copy p+p{margin-top:12px}
+.blog-content h3{font-size:clamp(1.14rem,2vw,1.35rem);line-height:1.38;letter-spacing:-.012em;margin:28px 0 10px;color:var(--ink);scroll-margin-top:100px}
+.blog-content .article-cta-title{font-size:1.45rem;font-weight:750;line-height:1.25;color:var(--ink);margin:0 0 12px}
+.blog-content .article-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:20px 0 25px}
+.blog-content .article-table{width:100%;border-collapse:collapse;min-width:420px;line-height:1.55;font-size:.94rem;text-align:left;background:var(--white)}
+.blog-content .article-table th,.blog-content .article-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.blog-content .article-table th{background:var(--green);color:#fff;font-weight:700}
+html[data-theme=dark] .blog-content .article-table th{background:#254f48;color:#e5fff5}
+.blog-content .article-table tbody tr:last-child td{border-bottom:0}
+.blog-content .article-table tbody tr:nth-child(even){background:var(--wash,transparent)}
