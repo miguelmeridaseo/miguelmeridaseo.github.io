@@ -167,3 +167,127 @@ cards.forEach(card=>{let frame=0;let x=0,y=0;card.addEventListener("pointermove"
 card.addEventListener("pointerleave",()=>{if(frame){cancelAnimationFrame(frame);frame=0}},{passive:true})});
 fine.addEventListener?.("change",sync);reduced.addEventListener?.("change",sync);sync();
 })();
+
+/* Meridian SEO: basic Consent Mode v2. No Google requests before opt-in. */
+(() => {
+  const ID = 'G-2N5RG49K90';
+  const KEY = 'meridian-analytics-consent-v1';
+  const MAX_AGE = 180 * 86400000;
+  const production = ['meridianseo.es', 'www.meridianseo.es'].includes(location.hostname);
+  let loaded = false;
+  let choice = null;
+  let panel, manage;
+  const read = () => {
+    try {
+      const item = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (item && ['accepted', 'rejected'].includes(item.choice) &&
+          Number.isFinite(item.at) && Date.now() >= item.at && Date.now() - item.at < MAX_AGE) return item.choice;
+    } catch {}
+    return null;
+  };
+  const save = value => {
+    try { localStorage.setItem(KEY, JSON.stringify({choice:value, at:Date.now()})); } catch {}
+  };
+  const removeCookies = () => {
+    for (const piece of document.cookie.split(';')) {
+      const name = piece.split('=')[0].trim();
+      if (!/^_ga(?:_|$)/.test(name)) continue;
+      for (const domain of ['', location.hostname, 'meridianseo.es']) {
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : '') + (location.protocol === 'https:' ? '; Secure' : '');
+      }
+    }
+  };
+  const cleanUrl = value => {
+    try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.origin + u.pathname : ''; } catch { return ''; }
+  };
+  const enable = () => {
+    if (!production || choice !== 'accepted' || loaded) return;
+    loaded = true;
+    window['ga-disable-' + ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    window.gtag('consent', 'default', {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    window.gtag('consent', 'update', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+    window.gtag('js', new Date());
+    window.gtag('config', ID, {
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      cookie_expires:15552000, cookie_update:false, cookie_flags:'SameSite=Lax;Secure',
+      page_location:cleanUrl(location.href), page_referrer:cleanUrl(document.referrer)
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.append(tag);
+  };
+  const disable = () => {
+    window['ga-disable-' + ID] = true;
+    removeCookies();
+    // Reload when a tag has already been loaded, so no Google code remains active.
+    if (loaded) location.reload();
+  };
+  window['ga-disable-' + ID] = true;
+  choice = read();
+  if (choice === 'accepted') enable(); else disable();
+
+  // Called exclusively after Web3Forms confirms a successfully delivered enquiry.
+  // Never send form field values. Limit navigation delay even if GA is blocked.
+  window.meridianTrackLead = () => new Promise(resolve => {
+    if (!production || choice !== 'accepted' || !loaded || typeof window.gtag !== 'function') { resolve(); return; }
+    let timer = setTimeout(resolve, 900);
+    const done = () => {clearTimeout(timer); resolve();};
+    try { window.gtag('event', 'generate_lead', {send_to:ID, event_callback:done, event_timeout:800}); } catch { done(); }
+  });
+
+  const setChoice = value => {
+    choice = value; save(value); panel.hidden = true;
+    if (value === 'accepted') enable(); else disable();
+    manage?.focus({preventScroll:true});
+  };
+  const open = focus => {
+    panel.hidden = false;
+    if (focus) panel.querySelector('button').focus({preventScroll:true});
+  };
+  const style = document.createElement('style');
+  style.textContent = `
+    .ms-cookie-banner[hidden]{display:none!important}
+    .ms-cookie-banner{position:fixed;z-index:10000;bottom:16px;left:50%;transform:translateX(-50%);width:min(920px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--white,#fff);color:var(--ink,#172431);border:1px solid var(--line,#dce4e9);border-radius:16px;padding:18px 22px;box-shadow:0 12px 48px #101c2933;display:flex;align-items:center;gap:22px;font:inherit}
+    .ms-cookie-copy{flex:1;min-width:0}
+    .ms-cookie-copy strong{display:block;font-size:1.04rem;line-height:1.3;margin-bottom:5px}
+    .ms-cookie-copy p{font-size:.875rem;line-height:1.55;margin:0;color:var(--muted,#526272)}
+    .ms-cookie-copy a{color:var(--green,#147e73);text-decoration:underline;font-weight:650}
+    .ms-cookie-actions{display:flex;gap:8px;flex-shrink:0}
+    .ms-cookie-actions button{font:inherit;font-weight:700;font-size:.875rem;color:var(--ink,#172431);background:var(--paper,#f8fafb);border:1px solid var(--line,#dce4e9);border-radius:9px;min-height:44px;padding:10px 14px;cursor:pointer;text-align:center}
+    .ms-cookie-actions button:hover,.ms-cookie-actions button:focus-visible{border-color:var(--green,#147e73);outline:2px solid var(--green,#147e73);outline-offset:2px}
+    .ms-cookie-manage{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;text-align:left}
+    .ms-cookie-manage:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    @media(max-width:680px){.ms-cookie-banner{bottom:10px;width:calc(100% - 20px);padding:16px;gap:12px;flex-direction:column;align-items:stretch}.ms-cookie-actions button{flex:1;padding:9px 7px}.ms-cookie-copy p{font-size:.84rem}}
+  `;
+  document.head.append(style);
+  panel = document.createElement('section');
+  panel.className = 'ms-cookie-banner';
+  panel.setAttribute('aria-label','Preferencias de cookies');
+  panel.hidden = true;
+  panel.innerHTML = '<div class="ms-cookie-copy"><strong>Tu privacidad importa</strong><p>Usamos cookies de Google Analytics para conocer las visitas y mejorar la web. Son opcionales: puedes aceptarlas o rechazarlas sin afectar a la navegación. Consulta la <a href="/politica-de-cookies/">política de cookies</a>.</p></div><div class="ms-cookie-actions"><button type="button" data-choice="rejected">Rechazar</button><button type="button" data-choice="accepted">Aceptar</button></div>';
+  panel.querySelectorAll('button[data-choice]').forEach(button => button.addEventListener('click', () => setChoice(button.dataset.choice)));
+  document.body.append(panel);
+  const footer = document.querySelector('.legal-footer-links') || document.querySelector('.footerlinks') || document.querySelector('footer');
+  if (footer) {
+    manage = document.createElement('button');
+    manage.type = 'button'; manage.className = 'ms-cookie-manage'; manage.textContent = 'Configurar cookies';
+    manage.addEventListener('click', () => open(true)); footer.append(manage);
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach(button=>button.addEventListener('click',()=>open(true)));
+  if (!choice) open(false);
+  addEventListener('storage', event => {
+    if (event.key !== KEY && event.key !== null) return;
+    choice = read();
+    if (choice === 'accepted') { panel.hidden = true; enable(); }
+    else { if (choice) panel.hidden = true; else open(false); disable(); }
+  });
+  // Recheck stored choice when the tab regains focus (expiry or revocation).
+  addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    const updated = read();
+    if (updated !== choice) location.reload();
+  });
+})();
