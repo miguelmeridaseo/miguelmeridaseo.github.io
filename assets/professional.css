@@ -66,3 +66,9 @@ html[data-theme=dark] .toolkit-brand img{filter:invert(1);opacity:.82}
 .blog-content .blog-article-cta a.btn.secondary{color:var(--ink)}
 .blog-section .sectionhead:has(>div:only-child){grid-template-columns:minmax(0,1fr)}
 .blog-section .sectionhead:has(>div:only-child) h2{max-width:none}
+
+/* Visible call to action on the dark results panel. */
+body .result-block .btn.primary{background:#9be2c8;color:#102e27;border-color:#9be2c8;box-shadow:none}
+body .result-block .btn.primary:is(:hover,:focus-visible){background:#b9edda;color:#102e27;border-color:#b9edda}
+body .result-block p>a{color:#a1e5ce;text-decoration:underline;text-underline-offset:3px}
+body .result-block p>a:is(:hover,:focus-visible){color:#d0f7e9}
