@@ -33,3 +33,6 @@ html[data-theme=dark] .pagefooter.footer-expanded{background:#0b1521}
 .pagefooter.footer-expanded .footer-social:hover{background:#9be2c814;border-color:#9be2c8;color:#c2f0df;text-decoration:none}
 .pagefooter.footer-expanded .footer-social svg{display:block;width:26px;height:26px;flex:none}
 @media(prefers-reduced-motion:reduce){.pagefooter.footer-expanded .footer-social{transition:none}}
+
+/* Place the social icon below Contacto in the company column. */
+.pagefooter.footer-expanded .footer-column .footer-social{margin-top:14px;justify-self:start;grid-row:auto;grid-column:auto}
