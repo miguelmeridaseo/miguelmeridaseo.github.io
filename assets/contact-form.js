@@ -2,6 +2,10 @@
 (() => {
   const form=document.querySelector('#contact-form');
   if(!form||!form.action.startsWith('https://api.web3forms.com/submit'))return;
+  if(new URLSearchParams(location.search).get('servicio')==='reformas'){
+    const service=form.querySelector('#contact-service');
+    if(service&&Array.from(service.options).some(option=>option.value==='SEO y web para empresas de reformas'))service.value='SEO y web para empresas de reformas';
+  }
   const button=form.querySelector('button[type="submit"]');
   const status=document.querySelector('#contact-form-status');
   const fallback=document.querySelector('#contact-form-fallback');
