@@ -51,3 +51,6 @@ html[data-theme=dark] .contact-wizard-panel{background:var(--dark-elevated);box-
 @media(max-width:600px){.contact-intro{padding:20px 0 8px}.contact-wizard-section{padding:9px 0 32px}.contact-wizard-panel{padding:20px 18px;border-radius:15px}.wizard-progress{margin-bottom:20px}.wizard-option{min-height:72px;padding:13px 10px;gap:9px;font-size:.91rem}.wizard-option input{flex-basis:17px;width:17px;height:17px}.wizard-options{gap:9px}.wizard-contact-fields{grid-template-columns:1fr;gap:13px}.wizard-actions{gap:10px;margin-top:20px;padding-top:15px}.wizard-actions .btn{min-width:130px;padding-inline:16px}.wizard-step h2{margin-bottom:16px}.wizard-direct{gap:4px 13px}.wizard-direct span{flex-basis:100%;text-align:center}}
 @media(max-width:350px){.wizard-options{grid-template-columns:1fr}.wizard-option{min-height:52px}.wizard-actions .btn{min-width:0}}
 @media(prefers-reduced-motion:reduce){.contact-wizard.is-enhanced .wizard-step{animation:none}.wizard-option,.wizard-progress-bars span{transition:none}}
+
+/* Respect native hidden state even when base button styles set display. */
+.contact-wizard-section [hidden]{display:none!important}
