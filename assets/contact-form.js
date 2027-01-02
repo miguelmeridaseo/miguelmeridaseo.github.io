@@ -2,9 +2,11 @@
 (() => {
   const form=document.querySelector('#contact-form');
   if(!form||!form.action.startsWith('https://api.web3forms.com/submit'))return;
-  if(new URLSearchParams(location.search).get('servicio')==='reformas'){
+  const serviceOptions=new Map([['reformas','SEO y web para empresas de reformas'],['climatizacion','SEO y web para climatización y aerotermia']]);
+  const requestedService=serviceOptions.get(new URLSearchParams(location.search).get('servicio'));
+  if(requestedService){
     const service=form.querySelector('#contact-service');
-    if(service&&Array.from(service.options).some(option=>option.value==='SEO y web para empresas de reformas'))service.value='SEO y web para empresas de reformas';
+    if(service&&Array.from(service.options).some(option=>option.value===requestedService))service.value=requestedService;
   }
   const button=form.querySelector('button[type="submit"]');
   const status=document.querySelector('#contact-form-status');
